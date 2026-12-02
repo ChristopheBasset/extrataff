@@ -66,7 +66,7 @@ const CGV = () => {
               <h3 className="font-semibold text-green-800 mb-2">Première mission offerte</h3>
               <div className="text-gray-700 text-sm space-y-2">
                 <p>
-                  Tout établissement qui s'inscrit sur ExtraTaff jusqu'au 30 novembre 2026 inclus bénéficie de la publication gratuite de sa première mission, sans carte bancaire.
+                  Tout établissement qui s'inscrit sur ExtraTaff jusqu'au 31 décembre 2026 inclus bénéficie de la publication gratuite de sa première mission, sans carte bancaire.
                 </p>
                 <p>
                   Cette offre est limitée à une seule mission par établissement. Elle ne s'applique pas à la réouverture d'une mission déjà publiée, et n'est pas cumulable avec une autre offre.

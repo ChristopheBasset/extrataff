@@ -3,9 +3,9 @@ import { useNavigate } from 'react-router-dom'
 import { supabase, ESTABLISHMENT_TYPES } from '../../lib/supabase'
 import AddressAutocomplete from '../shared/AddressAutocomplete'
 
-// Première mission offerte pour toute inscription jusqu'au 30 novembre 2026 inclus (heure de Paris).
+// Première mission offerte pour toute inscription jusqu'au 31 décembre 2026 inclus (heure de Paris).
 // Même date que dans la base (verrou SQL), le formulaire de mission et la page d'inscription.
-const FREE_FIRST_DEADLINE = new Date('2026-12-01T00:00:00+01:00')
+const FREE_FIRST_DEADLINE = new Date('2027-01-01T00:00:00+01:00')
 
 export default function EstablishmentProfileForm() {
   const navigate = useNavigate()
@@ -151,11 +151,11 @@ export default function EstablishmentProfileForm() {
             <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded">{error}</div>
           )}
 
-          {/* Première mission offerte (affichée jusqu'au 30 novembre 2026) */}
+          {/* Première mission offerte (affichée jusqu'au 31 décembre 2026) */}
           {freeOfferActive && (
             <div className="bg-amber-50 border border-amber-200 p-4 rounded-lg">
               <p className="text-amber-900 font-medium mb-1">🎁 Votre première mission est offerte</p>
-              <p className="text-amber-700 text-sm">Pour toute inscription jusqu’au 30 novembre 2026, sans carte bancaire. Ensuite, 19,90 € la mission.</p>
+              <p className="text-amber-700 text-sm">Pour toute inscription jusqu’au 31 décembre 2026, sans carte bancaire. Ensuite, 19,90 € la mission.</p>
             </div>
           )}
 

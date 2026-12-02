@@ -1,9 +1,9 @@
 import { useNavigate, Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 
-// Première mission offerte pour toute inscription jusqu'au 30 novembre 2026 inclus (heure de Paris).
+// Première mission offerte pour toute inscription jusqu'au 31 décembre 2026 inclus (heure de Paris).
 // Même date que dans la base, le formulaire de mission et la page d'inscription.
-const FREE_FIRST_DEADLINE = new Date('2026-12-01T00:00:00+01:00');
+const FREE_FIRST_DEADLINE = new Date('2027-01-01T00:00:00+01:00');
 // Tarif de lancement de l'abonnement : jusqu'au 31 décembre 2026 inclus (heure de Paris).
 // Même date que la fonction de paiement.
 const LAUNCH_END = new Date('2027-01-01T00:00:00+01:00');
@@ -51,7 +51,7 @@ export default function Landing() {
     },
     {
       question: "C'est gratuit ?",
-      answer: "Pour les Extras, c'est 100% gratuit, à vie ! Pour les établissements : 19,90€ TTC la mission, un pack de 3 missions à 34,90€ TTC (valable 2 mois), ou un abonnement illimité avec engagement de 12 mois (" + (launchOn ? "14,90€ TTC par mois jusqu'au 31 décembre 2026, puis 19,90€" : "19,90€ TTC par mois") + ")." + (freeOfferActive ? " Votre première mission est offerte pour toute inscription jusqu'au 30 novembre 2026, sans carte bancaire." : "") + " Aucune commission sur le salaire de votre Extra."
+      answer: "Pour les Extras, c'est 100% gratuit, à vie ! Pour les établissements : 19,90€ TTC la mission, un pack de 3 missions à 34,90€ TTC (valable 2 mois), ou un abonnement illimité avec engagement de 12 mois (" + (launchOn ? "14,90€ TTC par mois jusqu'au 31 décembre 2026, puis 19,90€" : "19,90€ TTC par mois") + ")." + (freeOfferActive ? " Votre première mission est offerte pour toute inscription jusqu'au 31 décembre 2026, sans carte bancaire." : "") + " Aucune commission sur le salaire de votre Extra."
     },
     {
       question: "Comment créer un compte ?",
@@ -665,7 +665,7 @@ export default function Landing() {
               Une mission à l'unité, un pack ou un abonnement. <strong className="font-bold text-slate-900">Aucune commission sur le salaire de votre Extra</strong> — le tarif que vous voyez est le tarif que vous payez. Pour les Extras, ExtraTaff est gratuit, à vie.
             </p>
 
-            {/* Bandeau Première mission offerte (jusqu'au 30 novembre 2026) */}
+            {/* Bandeau Première mission offerte (jusqu'au 31 décembre 2026) */}
             {freeOfferActive && (
               <div className="rounded-3xl p-8 md:p-10 text-white shadow-2xl mb-8 flex flex-col md:flex-row md:items-center gap-6"
                    style={{ background: 'linear-gradient(160deg, #0A2540 0%, #0F2E5C 100%)' }}>
@@ -675,7 +675,7 @@ export default function Landing() {
                     Offre de lancement
                   </div>
                   <div className="text-2xl font-bold tracking-tight mb-1">Première mission offerte</div>
-                  <div className="text-sm text-white/75">Pour toute inscription jusqu&apos;au 30 novembre 2026, sans carte bancaire.</div>
+                  <div className="text-sm text-white/75">Pour toute inscription jusqu&apos;au 31 décembre 2026, sans carte bancaire.</div>
                 </div>
                 <button
                   onClick={() => navigate('/register?type=establishment')}

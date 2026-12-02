@@ -771,7 +771,7 @@ export default function AdminDashboard() {
     const delai = sante.delai_premiere_candidature || {};
     const al = sante.alertes || {};
     const rap = sante.rappels || {};
-    const joursOffre = Math.max(0, Math.ceil((new Date('2026-12-01T00:00:00+01:00') - new Date()) / 86400000));
+    const joursOffre = Math.max(0, Math.ceil((new Date('2027-01-01T00:00:00+01:00') - new Date()) / 86400000));
 
     const funnelSteps = [
       { label: '1. Établissements inscrits', value: f.inscrits || 0 },
@@ -920,7 +920,7 @@ export default function AdminDashboard() {
           <div className="bg-purple-50 border border-purple-200 rounded-xl p-4 flex flex-wrap items-center gap-4">
             <div className="text-3xl font-bold text-purple-800">{joursOffre === 0 ? 'Terminée' : `J-${joursOffre}`}</div>
             <div className="text-sm text-purple-900">
-              <strong>Offre « première mission offerte »</strong> : valable pour les inscriptions avant le 1er décembre 2026.<br />
+              <strong>Offre « première mission offerte »</strong> : valable pour les inscriptions jusqu'au 31 décembre 2026 inclus.<br />
               <strong>{off.etablissements_eligibles_non_utilisee ?? 0}</strong> établissement(s) inscrit(s) n'ont pas encore utilisé leur mission offerte.
             </div>
           </div>
@@ -1482,7 +1482,7 @@ export default function AdminDashboard() {
         <div className="p-4 bg-blue-50 border border-blue-200 rounded-xl text-sm text-blue-900">
           <strong>Grille tarifaire :</strong> mission à l'unité <strong>19,90 €</strong> · pack de 3 missions <strong>34,90 €</strong> (valable 2 mois) ·
           abonnement <strong>14,90 €/mois</strong> jusqu'au 31/12/2026 puis <strong>19,90 €/mois</strong>, engagement de 12 mois ·
-          première mission <strong>offerte</strong> pour toute inscription avant le 1er décembre 2026.
+          première mission <strong>offerte</strong> pour toute inscription jusqu'au 31 décembre 2026 inclus.
         </div>
 
         {!pay && (

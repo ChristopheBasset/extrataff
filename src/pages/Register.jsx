@@ -2,9 +2,9 @@ import { useState, useEffect } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 
-// Première mission offerte pour toute inscription jusqu'au 30 novembre 2026 inclus (heure de Paris).
+// Première mission offerte pour toute inscription jusqu'au 31 décembre 2026 inclus (heure de Paris).
 // Même date que dans la base (verrou SQL) et dans le formulaire de mission.
-const FREE_FIRST_DEADLINE = new Date('2026-12-01T00:00:00+01:00')
+const FREE_FIRST_DEADLINE = new Date('2027-01-01T00:00:00+01:00')
 
 export default function Register() {
   const navigate = useNavigate()
@@ -213,14 +213,14 @@ export default function Register() {
             </div>
           )}
 
-          {/* Bandeau offre pour les établissements (affiché jusqu'au 30 novembre 2026) */}
+          {/* Bandeau offre pour les établissements (affiché jusqu'au 31 décembre 2026) */}
           {userType === 'establishment' && freeOfferActive && (
             <div className="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-xl p-4 mb-6">
               <div className="flex items-center gap-3">
                 <span className="text-2xl">🎁</span>
                 <div>
                   <p className="font-semibold text-green-900">Votre première mission est offerte</p>
-                  <p className="text-sm text-green-700">Pour toute inscription jusqu’au 30 novembre 2026, sans carte bancaire. Ensuite, 19,90 € la mission.</p>
+                  <p className="text-sm text-green-700">Pour toute inscription jusqu’au 31 décembre 2026, sans carte bancaire. Ensuite, 19,90 € la mission.</p>
                 </div>
               </div>
             </div>

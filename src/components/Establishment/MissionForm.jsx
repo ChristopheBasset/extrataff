@@ -16,8 +16,8 @@ import HelpBubble from '../../components/HelpBubble'
 
 // Tarif d'une mission à l'unité (TTC)
 const PRICE_MISSION = 19.90
-// Première mission offerte pour toute inscription avant le 1er décembre 2026 (heure de Paris)
-const FREE_FIRST_DEADLINE = new Date('2026-12-01T00:00:00+01:00')
+// Première mission offerte pour toute inscription jusqu'au 31 décembre 2026 inclus (heure de Paris)
+const FREE_FIRST_DEADLINE = new Date('2027-01-01T00:00:00+01:00')
 
 // Parsers Express : extraction poste / horaires / prix depuis le texte libre
 const parsePoste = (txt) => {
@@ -91,7 +91,7 @@ export default function MissionForm({ onMissionCreated, expressMode: expressMode
         if (!est) { navigate('/establishment'); return }
         setEstablishment(est)
         setIsTestAccount(TEST_ACCOUNT_EMAIL.test(user.email || ''))
-        // Première mission offerte : inscription avant le 1er déc. 2026 et aucune mission déjà facturée
+        // Première mission offerte : inscription jusqu'au 31 déc. 2026 inclus et aucune mission déjà facturée
         // (les missions de l'ancienne offre gratuite, « legacy_free », ne comptent pas).
         // (Affichage seulement : la décision finale est prise par le serveur.)
         const { count: usedCount } = await supabase

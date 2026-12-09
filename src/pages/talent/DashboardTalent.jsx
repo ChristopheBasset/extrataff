@@ -31,6 +31,7 @@ export default function DashboardTalent() {
   const [cvUploading, setCvUploading] = useState(false)
   const [cvDeleting, setCvDeleting] = useState(false)
   const [talentRating, setTalentRating] = useState({ avg: 0, count: 0 })
+  const [ambassador, setAmbassador] = useState(null)
 
   // ---- Navigation avec historique (bouton retour smartphone) ----
   const changeView = useCallback((newView) => {
@@ -122,6 +123,7 @@ export default function DashboardTalent() {
       setProfile(data)
       if (data) {
         loadTalentRating(user.id)
+        loadAmbassador(user.id)
         setProfileForm({
           first_name: data.first_name || '',
           last_name: data.last_name || '',
@@ -237,6 +239,20 @@ export default function DashboardTalent() {
       }
     } catch (err) {
       console.error('Erreur chargement notes:', err)
+    }
+  }
+
+  // Programme ambassadeurs : le candidat est-il déjà ambassadeur ?
+  const loadAmbassador = async (userId) => {
+    try {
+      const { data } = await supabase
+        .from('ambassadors')
+        .select('code')
+        .eq('user_id', userId)
+        .maybeSingle()
+      setAmbassador(data || null)
+    } catch (err) {
+      console.error('Erreur chargement ambassadeur:', err)
     }
   }
 
@@ -797,6 +813,41 @@ export default function DashboardTalent() {
                   </div>
                   <div className="flex items-center gap-3 flex-shrink-0">
                     <span className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Gérer</span>
+                    <svg className="row-arrow w-5 h-5 text-blue-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"/>
+                      <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                  </div>
+                </button>
+
+                {/* Programme ambassadeurs */}
+                <button
+                  onClick={() => navigate('/ambassadeur')}
+                  className="row-card w-full rounded-2xl border-2 p-5 flex items-center gap-4 text-left"
+                  style={{
+                    background: 'linear-gradient(135deg, #EFF6FF 0%, #E0F2FE 100%)',
+                    borderColor: '#93C5FD',
+                    boxShadow: '0 2px 8px rgba(10, 37, 64, 0.04)'
+                  }}
+                >
+                  <div className="row-icon w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-2xl"
+                       style={{ background: 'linear-gradient(135deg, #1D4ED8 0%, #0EA5E9 100%)' }}>
+                    🤝
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h3 className="text-base font-bold text-slate-900" style={{ letterSpacing: '-0.015em' }}>
+                      {ambassador ? 'Mon espace ambassadeur' : 'Devenir ambassadeur'}
+                    </h3>
+                    <p className="text-slate-600 text-xs font-medium mt-0.5">
+                      {ambassador
+                        ? `Mon QR code, mes gains · code ${ambassador.code}`
+                        : 'Parlez d\'ExtraTaff aux restaurants et touchez une commission'}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-3 flex-shrink-0">
+                    <span className="text-xs text-blue-700 font-bold uppercase tracking-wider">
+                      {ambassador ? 'Ouvrir' : 'Gagner'}
+                    </span>
                     <svg className="row-arrow w-5 h-5 text-blue-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <line x1="5" y1="12" x2="19" y2="12"/>
                       <polyline points="12 5 19 12 12 19"/>

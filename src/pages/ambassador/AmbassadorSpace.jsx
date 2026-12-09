@@ -324,7 +324,7 @@ export default function AmbassadorSpace() {
             </div>
 
             {/* Statut et SIRET */}
-            {(!billingComplete || editBilling) ? (
+            {editBilling ? (
               <form onSubmit={handleBillingSave} className="bg-amber-50 border border-amber-200 rounded-xl p-5 space-y-4">
                 <div>
                   <h2 className="text-lg font-semibold text-amber-900">
@@ -385,16 +385,29 @@ export default function AmbassadorSpace() {
                 </div>
 
                 <div className="flex gap-3">
-                  {billingComplete && (
-                    <button type="button" onClick={() => setEditBilling(false)} className="btn-secondary flex-1">
-                      Annuler
-                    </button>
-                  )}
+                  <button type="button" onClick={() => setEditBilling(false)} className="btn-secondary flex-1">
+                    Annuler
+                  </button>
                   <button type="submit" disabled={billingSaving} className="btn-primary flex-1">
                     {billingSaving ? 'Enregistrement...' : 'Enregistrer'}
                   </button>
                 </div>
               </form>
+            ) : !billingComplete ? (
+              <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-center justify-between gap-4">
+                <div>
+                  <p className="font-medium text-amber-900">Statut et SIRET à renseigner avant votre premier paiement</p>
+                  <p className="text-sm text-amber-800">
+                    Rien d'obligatoire pour l'instant : votre QR code fonctionne et vos commissions s'accumulent déjà.
+                  </p>
+                </div>
+                <button
+                  onClick={() => setEditBilling(true)}
+                  className="shrink-0 text-primary-700 hover:text-primary-900 text-sm font-semibold"
+                >
+                  Renseigner
+                </button>
+              </div>
             ) : (
               <div className="bg-white rounded-xl border border-gray-200 p-4 flex items-center justify-between gap-4">
                 <div>

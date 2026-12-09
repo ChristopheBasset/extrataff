@@ -8,6 +8,7 @@ export default function TalentProfileEdit() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
   const [initialLoading, setInitialLoading] = useState(true)
+  const [ambassador, setAmbassador] = useState(null)
   
   const [cvFile, setCvFile] = useState(null)
   const [cvUploading, setCvUploading] = useState(false)
@@ -50,6 +51,14 @@ export default function TalentProfileEdit() {
         .single()
 
       if (error) throw error
+
+      // Programme ambassadeurs : le candidat est-il déjà ambassadeur ?
+      const { data: amb } = await supabase
+        .from('ambassadors')
+        .select('code')
+        .eq('user_id', user.id)
+        .maybeSingle()
+      setAmbassador(amb || null)
 
       if (data) {
         setFormData({
@@ -269,6 +278,27 @@ export default function TalentProfileEdit() {
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900">✏️ Modifier mon profil</h1>
           <p className="text-gray-600 mt-2">Mettez à jour vos informations</p>
+        </div>
+
+        {/* Programme ambassadeurs */}
+        <div className="mb-6 rounded-2xl p-5 bg-gradient-to-r from-primary-500 to-primary-600 text-white">
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <p className="text-lg font-bold">🤝 Programme ambassadeurs</p>
+              <p className="text-sm opacity-90 mt-1">
+                {ambassador
+                  ? `Votre code ambassadeur : ${ambassador.code}`
+                  : 'Parlez d\'ExtraTaff aux restaurants que vous connaissez et touchez une commission sur ce qu\'ils paient.'}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/ambassadeur')}
+              className="shrink-0 bg-white text-primary-700 font-semibold px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors"
+            >
+              {ambassador ? 'Mon espace' : 'Devenir ambassadeur'}
+            </button>
+          </div>
         </div>
 
         <form onSubmit={handleSubmit} className="card space-y-6">

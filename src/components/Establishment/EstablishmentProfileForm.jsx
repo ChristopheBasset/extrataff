@@ -7,6 +7,22 @@ import AddressAutocomplete from '../shared/AddressAutocomplete'
 // Même date que dans la base (verrou SQL), le formulaire de mission et la page d'inscription.
 const FREE_FIRST_DEADLINE = new Date('2027-01-01T00:00:00+01:00')
 
+// Programme ambassadeurs : si le restaurateur est arrivé par le QR code / lien d'un ambassadeur
+// (page /r/CODE), on rattache son établissement à cet ambassadeur juste après la création du profil.
+// Le code mémorisé est valable 30 jours. Une erreur ici ne bloque jamais l'inscription.
+async function attachReferralIfAny() {
+  try {
+    const raw = localStorage.getItem('extrataff_ref')
+    if (!raw) return
+    const { code, ts } = JSON.parse(raw)
+    localStorage.removeItem('extrataff_ref')
+    if (!code || Date.now() - ts > 30 * 24 * 60 * 60 * 1000) return
+    await supabase.rpc('attach_referral', { p_code: code })
+  } catch (e) {
+    console.error('Rattachement ambassadeur ignoré:', e)
+  }
+}
+
 export default function EstablishmentProfileForm() {
   const navigate = useNavigate()
   const [loading, setLoading] = useState(false)
@@ -122,6 +138,8 @@ export default function EstablishmentProfileForm() {
         .single()
 
       if (error) throw error
+
+      await attachReferralIfAny()
 
       if (isExpress) {
         sessionStorage.removeItem('express_flow')

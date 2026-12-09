@@ -4,6 +4,10 @@ import { supabase } from './lib/supabase'
 import Landing from './pages/Landing';
 import LandingCalvados from './pages/LandingCalvados'
 
+// Programme ambassadeurs
+import AmbassadorSpace from './pages/ambassador/AmbassadorSpace'
+import ReferralLanding from './pages/ReferralLanding'
+
 // Pages
 import Login from './pages/auth/Login'
 import Signup from './pages/auth/Signup'
@@ -298,6 +302,13 @@ function App() {
         <Route
           path="/talent/*"
           element={session ? <TalentDashboard /> : <Navigate to="/login" />}
+        />
+
+        {/* ========== PROGRAMME AMBASSADEURS ========== */}
+        <Route path="/r/:code" element={<ReferralLanding />} />
+        <Route
+          path="/ambassadeur"
+          element={session ? <AmbassadorSpace /> : <Navigate to="/login" />}
         />
 
         {/* 404 */}
